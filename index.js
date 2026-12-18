@@ -541,9 +541,9 @@ const InternalConfig = function (initConfig) { // eslint-disable-line no-unused-
 	/**
 	 * @ignore
 	 * @param {string} loadPath
-	 * @param {Response} response
+	 * @param {WebAssembly.Module} response
 	 */
-	Config.prototype.getModuleConfig = function (loadPath, response) {
+	Config.prototype.getModuleConfig = function (loadPath, response, reject) {
 		let r = response;
 		const gdext = this.gdextensionLibs;
 		return {
@@ -554,16 +554,8 @@ const InternalConfig = function (initConfig) { // eslint-disable-line no-unused-
 			'dynamicLibraries': [`${loadPath}.side.wasm`].concat(this.gdextensionLibs),
 			'emscriptenPoolSize': this.emscriptenPoolSize,
 			'instantiateWasm': function (imports, onSuccess) {
-				function done(result) {
-					onSuccess(result['instance'], result['module']);
-				}
-				if (typeof (WebAssembly.instantiateStreaming) !== 'undefined') {
-					WebAssembly.instantiateStreaming(Promise.resolve(r), imports).then(done);
-				} else {
-					r.arrayBuffer().then(function (buffer) {
-						WebAssembly.instantiate(buffer, imports).then(done);
-					});
-				}
+				const compiled = r;
+				WebAssembly.instantiate(compiled, imports).then(instance => onSuccess(instance, compiled)).catch(reject);
 				r = null;
 				return {};
 			},
@@ -684,7 +676,15 @@ const Engine = (function () {
 	Engine.load = function (basePath, size) {
 		if (loadPromise == null) {
 			loadPath = basePath;
-			loadPromise = preloader.loadPromise(`${loadPath}.wasm`, size, true);
+			// Finish network and compilation before Emscripten starts its dependency timer.
+			loadPromise = preloader.loadPromise(`${loadPath}.wasm`, size, true).then(response => {
+				if (WebAssembly.compileStreaming) {
+					return WebAssembly.compileStreaming(new Response(response.body, {
+						headers: {'Content-Type': 'application/wasm'}
+					}));
+				}
+				return response.arrayBuffer().then(bytes => WebAssembly.compile(bytes));
+			});
 			requestAnimationFrame(preloader.animateProgress);
 		}
 		return loadPromise;
@@ -733,10 +733,9 @@ const Engine = (function () {
 					// Make sure to test that when refactoring.
 					return new Promise(function (resolve, reject) {
 						promise.then(function (response) {
-							const cloned = new Response(response.clone().body, { 'headers': [['content-type', 'application/wasm']] });
-							Godot(me.config.getModuleConfig(loadPath, cloned)).then(function (module) {
+							return Godot(me.config.getModuleConfig(loadPath, response, reject)).then(function (module) {
 								const paths = me.config.persistentPaths;
-								module['initFS'](paths).then(function (err) {
+								return module['initFS'](paths).then(function (err) {
 									me.rtenv = module;
 									if (me.config.unloadAfterInit) {
 										Engine.unload();
@@ -744,7 +743,7 @@ const Engine = (function () {
 									resolve();
 								});
 							});
-						});
+						}).catch(reject);
 					});
 				}
 				preloader.setProgressFunc(this.config.onProgress);

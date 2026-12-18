@@ -97,6 +97,8 @@ body {
 #status::before{content:'F R O S T L I N E';font:bold clamp(24px,4vw,58px) system-ui;color:#e7f7fe}
 #status::after{content:'极 寒 边 界     /     07';margin-top:14px;color:#69f5dc;font:16px system-ui}
 #status progress{accent-color:#69f5dc;height:6px}
+#loading-info{position:absolute;bottom:13%;font:14px system-ui;color:#b1cbd9}
+#status-notice button,#status-notice a{display:inline-block;margin:16px 6px 0;padding:8px 16px;color:#08202a;background:#77ffdf;font:bold 14px system-ui;border:none;text-decoration:none;cursor:pointer}
 </style>
 <script>
 // If the browser delivers Escape while locked, use the same path as a native pointer unlock.
@@ -119,7 +121,8 @@ window.addEventListener('keydown',e=>{
 
 		<div id="status">
 			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
+			<span id="loading-info">正在连接科研站 · 首次加载约 54 MB</span>
+			<progress id="status-progress" aria-label="游戏加载进度"></progress>
 			<div id="status-notice"></div>
 		</div>
 
@@ -133,6 +136,7 @@ const engine = new Engine(GODOT_CONFIG);
 	const statusOverlay = document.getElementById('status');
 	const statusProgress = document.getElementById('status-progress');
 	const statusNotice = document.getElementById('status-notice');
+	const loadingInfo = document.getElementById('loading-info');
 
 	let initializing = true;
 	let statusMode = '';
@@ -172,6 +176,14 @@ const engine = new Engine(GODOT_CONFIG);
 		} else {
 			setStatusNotice('An unknown error occurred.');
 		}
+		loadingInfo.hidden = true;
+		const retry = document.createElement('button');
+		retry.textContent = '重新加载';
+		retry.onclick = () => location.reload();
+		const home = document.createElement('a');
+		home.href = './';
+		home.textContent = '返回官网';
+		statusNotice.append(retry, home);
 		setStatusMode('notice');
 		initializing = false;
 	}
@@ -218,6 +230,8 @@ const engine = new Engine(GODOT_CONFIG);
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
 					statusProgress.max = total;
+					loadingInfo.textContent = current >= total ? '正在启动科研站…' :
+						'正在加载游戏资源 · ' + Math.floor(current * 100 / total) + '%';
 				} else {
 					statusProgress.removeAttribute('value');
 					statusProgress.removeAttribute('max');
