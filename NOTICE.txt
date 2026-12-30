@@ -1,12 +1,21 @@
-FROSTLINE / 极寒边界 1.0
+FROSTLINE / 极寒边界 v1.1.0 · 五章剧情 / 浮冰渡口
 
 Windows 用户请将 FROSTLINE.exe 和 FROSTLINE.pck 保存在同一目录，双击 exe 开始。
+Windows 启动修复包中，Play-Vulkan.cmd 以 Vulkan 运行。若出现只读试玩，可在可写目录使用 Play-Portable.cmd，存档独立保存在游戏旁的 Saves 文件夹。不要将 Saves 分享给他人。
 单文件网页版可直接双击 FROSTLINE.html，在支持 WebGL 2 的桌面浏览器中离线游玩。
 Web 目录版可双击 play_web.cmd。仅使用本机 127.0.0.1 分发静态文件，关闭命令窗口即可停止。
 游戏无需联网或账号。网页版首次按键或点击后开始播放声音。
 
 WASD 移动，鼠标转向，Shift 奔跑，Space 跳跃，E 与终端交互。
 Q 或鼠标左键释放电磁脉冲，F 应急加热，Tab 显示地图和日志，Esc 暂停。
+行动中按 G 可切换烟雾，也可在「系统设置 → 环境烟雾」选择有烟雾或无烟雾。默认关闭。
+第一章《余电》两条路线均可体验《失联的观测员》。主泵启动后按 R 追踪，去通信观测塔和应急避难所按 E，Tab 回看通讯。
+回中央反应站取回记录会结束本章。若要回退旧版，请在体验支线前备份章节存档，旧版无法读取带支线进度的新格式。
+第二章在井筒入口按 R 换桥，第三章观察风向袋，趁风歇点亮引航灯。
+第四章按 V 切换驾驶视角，L 开灯，空格刹车，按 E 展开测向仪。
+第五章可在剧情行动中独立试玩。未按顺序通关第四章时，不写第五章剧情进度。
+读取潮位后选择货橇线路，指针进入斜纹区时按 E 或空格靠泊，错过可由系统接管。
+关闭烟雾后仍有降雪和低温。高压检修廊的两道橙红警戒线亮起时，请在界外等待。
 若浏览器放开鼠标，请点击继续行动。在能源恢复模式按 E 后保持对准终端，直到同步完成。
 在观测塔核对事故记录，选择与记录相符的结论。无尽维护可以从暂停菜单结束值守并结算。
 
@@ -14,3 +23,15 @@ Built with Godot Engine 4.5.1. https://godotengine.org/license
 The full engine license and third-party notices are provided alongside the game.
 Fonts: Noto Sans SC and Chakra Petch (SIL Open Font License 1.1, see OFL files).
 Station geometry, shaders, interface, generated textures, music and effects were created for FROSTLINE.
+
+Photographs via Wikimedia Commons
+“Snowy Alpine panorama (Unsplash)” (2016) by Leon Kirchner
+https://commons.wikimedia.org/wiki/File:Snowy_Alpine_panorama_(Unsplash).jpg
+CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+Resized, compressed, projected and color graded in the mountain backdrop.
+
+“Esperanza Station anta0060” by NOAA Photo Library, photograph by Dr. David Demer, NOAA/NMFS
+https://commons.wikimedia.org/wiki/File:Esperanza_Station_anta0060.jpg
+CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+Compressed for the game, scaled and cropped to fit the screen, tinted and darkened with UI overlays.
+The photographers and agencies do not endorse this fictional game.

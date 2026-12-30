@@ -1,0 +1,7 @@
+index.js -text
+index.*.js -text
+*.pck binary
+*.wasm binary
+*.png binary
+*.jpg binary
+*.ttf binary

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="570" viewBox="0 0 1120 570" role="img" aria-labelledby="title">
+<title id="title">极寒边界项目结构图，从主场景到游戏模块、共享系统与双平台发行</title>
+<defs><pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#153041"/></pattern></defs>
+<rect width="1120" height="570" rx="18" fill="#071522"/>
+<rect width="1120" height="570" rx="18" fill="url(#mesh)"/>
+<g font-family="Arial,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif">
+<g stroke="#508692" stroke-width="2" fill="none">
+<path d="M560 114V143H201V171M560 143V171M560 143H919V171M201 289V317H919V289M560 289V343"/>
+<path d="M560 425V452H310V475M560 452H810V475" stroke="#d6925e"/>
+</g>
+<text x="144" y="62" text-anchor="middle" font-size="20" font-weight="600" fill="#63eddb">F R O S T L I N E</text>
+<text x="144" y="90" text-anchor="middle" font-size="16" font-weight="400" fill="#adcadc">POLAR STATION   /   07</text>
+<text x="963" y="62" text-anchor="middle" font-size="20" font-weight="600" fill="#adcadc">SYSTEM MAP</text>
+<text x="963" y="90" text-anchor="middle" font-size="16" font-weight="600" fill="#63eddb">GODOT  4.5.1</text>
+<rect x="353" y="27" width="414" height="87" rx="9" fill="#10293b" stroke="#55e8da" stroke-opacity=".65"/><rect x="353" y="43" width="4" height="55" fill="#55e8da"/>
+<text x="560" y="63" text-anchor="middle" font-size="25" font-weight="600" fill="#e9f7fc">主场景  /  流程控制</text>
+<text x="560" y="94" text-anchor="middle" font-size="19" font-weight="400" fill="#adcadc">场景切换 · 输入 · 暂停 · 结算</text>
+<rect x="46" y="171" width="310" height="118" rx="9" fill="#10293b" stroke="#55e8da" stroke-opacity=".65"/><rect x="46" y="187" width="4" height="86" fill="#55e8da"/>
+<text x="201" y="206" text-anchor="middle" font-size="23" font-weight="600" fill="#63eddb">01   剧情行动</text>
+<text x="201" y="239" text-anchor="middle" font-size="20" font-weight="600" fill="#e9f7fc">供电 · 井筒 · 引航</text>
+<text x="201" y="267" text-anchor="middle" font-size="19" font-weight="400" fill="#adcadc">驾驶测向 · 货橇运输</text>
+<rect x="405" y="171" width="310" height="118" rx="9" fill="#10293b" stroke="#55e8da" stroke-opacity=".65"/><rect x="405" y="187" width="4" height="86" fill="#55e8da"/>
+<text x="560" y="206" text-anchor="middle" font-size="23" font-weight="600" fill="#63eddb">02   快速行动</text>
+<text x="560" y="239" text-anchor="middle" font-size="20" font-weight="600" fill="#e9f7fc">能源恢复 · 极寒撤离</text>
+<text x="560" y="267" text-anchor="middle" font-size="19" font-weight="400" fill="#adcadc">事故调查 · 无尽维护</text>
+<rect x="764" y="171" width="310" height="118" rx="9" fill="#10293b" stroke="#55e8da" stroke-opacity=".65"/><rect x="764" y="187" width="4" height="86" fill="#55e8da"/>
+<text x="919" y="206" text-anchor="middle" font-size="23" font-weight="600" fill="#63eddb">03   场景与交互</text>
+<text x="919" y="239" text-anchor="middle" font-size="20" font-weight="600" fill="#e9f7fc">角色移动 · 终端判定</text>
+<text x="919" y="267" text-anchor="middle" font-size="19" font-weight="400" fill="#adcadc">程序化场景 · 天气与材质</text>
+<rect x="46" y="343" width="1028" height="82" rx="9" fill="#10293b" stroke="#55e8da" stroke-opacity=".65"/><rect x="46" y="359" width="4" height="50" fill="#55e8da"/>
+<text x="171" y="392" text-anchor="middle" font-size="23" font-weight="600" fill="#63eddb">共享系统</text>
+<text x="645" y="392" text-anchor="middle" font-size="21" font-weight="600" fill="#e9f7fc">任务指引    /    HUD 与菜单    /    空间音效    /    本地存档    /    画质设置</text>
+<rect x="95" y="475" width="430" height="64" rx="9" fill="#10293b" stroke="#ffb270" stroke-opacity=".65"/><rect x="95" y="491" width="4" height="32" fill="#ffb270"/>
+<text x="310" y="515" text-anchor="middle" font-size="22" font-weight="600" fill="#ffb270">Windows x64   ·   EXE + PCK</text>
+<rect x="595" y="475" width="430" height="64" rx="9" fill="#10293b" stroke="#ffb270" stroke-opacity=".65"/><rect x="595" y="491" width="4" height="32" fill="#ffb270"/>
+<text x="810" y="515" text-anchor="middle" font-size="22" font-weight="600" fill="#ffb270">WebGL 2   ·   WASM + PCK</text>
+</g></svg>
