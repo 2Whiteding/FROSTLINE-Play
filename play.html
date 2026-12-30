@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>FROSTLINE · 极寒边界 v1.1.0</title>
+		<title>FROSTLINE · 极寒边界 v1.1.1</title>
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -121,14 +121,128 @@ window.addEventListener('keydown',e=>{
 
 		<div id="status">
 			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="index.png" alt="">
-			<span id="loading-info">正在连接科研站 · 首次加载约 56 MB</span>
+			<span id="loading-info">正在连接科研站 · 正在准备游戏资源</span>
 			<progress id="status-progress" aria-label="游戏加载进度"></progress>
 			<div id="status-notice"></div>
 		</div>
 
-		<script src="index.js"></script>
+		<!-- fast:start -->
+<script>
+// Only the public Godot preloader calls this function. Do not intercept other requests.
+window.frostFetch = (() => {
+  const files = {"index.wasm":[["0789239a9ec0c80cbceda31a2c517de5cdb6e8f195d71ac8480d7d8a708468ef",786432],["5d2339a1df9b135e65a130f60982d2ec9be06ecbfdbfc9ebc087f93e4706ccac",786432],["abf8fd5da1dd8654552f8a8f578550455ca44215fe565dcf4fcef0460685476b",786432],["f296908abc61b073c45952bd64110623210b59bae2e7a16ea1c39135c760d825",786432],["9e1afee7a39426de5e47f372bcf8eaeecf6cd796f0ae49a182477ab2a5258b11",786432],["8af86016de42f5d06ae2f136accb9528596a98b62fd983a6cc86fc81359e50ef",786432],["c00b951b5055a09ea8115d48b018b3cb14248c5447d5d8855c28c8e8e0129fac",786432],["4ba91f5f7f3eb6c7f9cacb04d4e5b786b3146c45f22659dfc226f76b38d2a397",786432],["ab0b0dc6518414b6d25ed35b0274174829f5a0855fae3a4a1ef6305b91bad65f",786432],["3c2768d7c57139cd68d7aa10f471cb60e3ceb820767029716c2145bd3bf36948",786432],["755ba8875b72dc431c194a531b88c9cd15905dc69b6dae3fad8245721f80dfe5",786432],["6316560460cea1bb2d8c6f2c781c01ff127bba225534d59f0fae7f9311eae739",586660]],"index.pck":[["e72a84e34507ad106b1163a5e0d81e63b217761cbaf6aa5ae7c63965c86d0193",786432],["beb4588c9a68f5bd6fcfc402aac3872009f3291103c7615e59d707fe04db6096",786432],["65c9b63fbba22f65b086d51f971ff67e750cadd52d2fb090e0a550b0d5ca16aa",786432],["a48f8453a278b8b7765cba25710d102c4369345d4f26b5982a3120cdf7419fa2",786432],["251a9e77eb3d4d63b82fa2b7f8a1b3231a62f85e849ac434e1a3cbc29b9ffc95",786432],["02d1e96af42f0ed7079e2262f1ee1505f455e1ac827049ede4e3a4bcf35a54fc",96880]]};
+  const active = !new URLSearchParams(location.search).has('classic') &&
+    window.isSecureContext && window.crypto?.subtle && typeof DecompressionStream === 'function';
+  if (!active) return file => fetch(file);
+  const chunks = Object.values(files).flat();
+  const stats = window.frostLoadStats = {hits:0, bytes:0, total:chunks.reduce((n,c)=>n+c[1],0), blocks:chunks.length};
+  const cache = (async () => {
+    try { return await caches.open('frostline-play-blocks-v1'); }
+    catch { return null; } // Private browsing or disabled storage.
+  })();
+  const output = document.getElementById('loading-info');
+  const bar = document.getElementById('status-progress');
+  let verified = 0;
+  const pending = new Map();
+  function progress() {
+    const current = verified + Array.from(pending.values()).reduce((a,b)=>a+b,0);
+    bar.max = stats.total;
+    bar.value = current;
+    output.textContent = verified === stats.total ? '正在启动科研站…' :
+      '正在载入 · ' + (current/1e6).toFixed(1) + ' / ' + (stats.total/1e6).toFixed(1) +
+      ' MB　' + Math.min(99, Math.floor(100*current/stats.total)) + '%';
+  }
+  async function valid(buf, hash, size) {
+    if (buf.byteLength !== size) return false;
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', buf));
+    return Array.from(digest, b=>b.toString(16).padStart(2,'0')).join('') === hash;
+  }
+  async function download(url, size, hash, retry) {
+    const abort = new AbortController();
+    const limit = () => setTimeout(()=>abort.abort(), 90000);
+    let timer = limit();
+    try {
+      const res = await fetch(url, {cache: retry ? 'reload' : 'default', signal:abort.signal});
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const reader = res.body.getReader();
+      const buf = new Uint8Array(size);
+      let offset = 0;
+      for (;;) {
+        const {done, value} = await reader.read();
+        if (done) break;
+        clearTimeout(timer);
+        timer = limit();
+        buf.set(value, offset);
+        offset += value.length;
+        pending.set(url, offset);
+        progress();
+      }
+      if (offset !== size || !await valid(buf,hash,size)) throw new Error('Invalid game data');
+      return buf;
+    } finally {
+      clearTimeout(timer);
+      pending.delete(url);
+    }
+  }
+  async function block([hash,size]) {
+    const url = 'engine/' + hash + '.bin';
+    const store = await cache;
+    if (store) {
+      try {
+        const saved = await store.match(url);
+        if (saved) {
+          const buf = new Uint8Array(await saved.arrayBuffer());
+          if (await valid(buf,hash,size)) { stats.hits++; return buf; }
+        }
+      } catch { /* Treat an unreadable entry as a cache miss. */ }
+    }
+    for (let attempt=0; attempt<3; attempt++) {
+      try {
+        const buf = await download(url,size,hash,attempt);
+        stats.bytes += size;
+        if (store) store.put(url, new Response(buf)).catch(()=>{});
+        return buf;
+      } catch {
+        if (attempt === 2) throw new Error('网络中断或文件校验失败，请重试。已缓存的部分可以继续使用。');
+        await new Promise(r=>setTimeout(r,500*(attempt+1)));
+      }
+    }
+  }
+  // Three workers per stream at most. Reassemble in byte order even on a slow first block.
+  return async file => {
+    if (!Object.hasOwn(files,file)) return fetch(file);
+    const parts = files[file];
+    const compressed = new ReadableStream({
+      async start(controller) {
+        const ready = new Map();
+        let cursor=0, emit=0;
+        async function worker() {
+          while (cursor < parts.length) {
+            const index = cursor++;
+            const buf = await block(parts[index]);
+            verified += buf.length;
+            progress();
+            ready.set(index,buf);
+            while (ready.has(emit)) {
+              controller.enqueue(ready.get(emit));
+              ready.delete(emit++);
+            }
+          }
+        }
+        await Promise.all([worker(),worker(),worker()]);
+        controller.close();
+      }
+    });
+    const stream = file.endsWith('.wasm') ?
+      compressed.pipeThrough(new DecompressionStream('gzip')) : compressed;
+    return new Response(stream);
+  };
+})();
+</script>
+<!-- fast:end -->
+		<script src="index.js?v=1.1.1"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":17157212,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.wasm":38034280,"index.pck":4029040},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -183,7 +297,10 @@ const engine = new Engine(GODOT_CONFIG);
 		const home = document.createElement('a');
 		home.href = './';
 		home.textContent = '返回官网';
-		statusNotice.append(retry, home);
+		const classic = document.createElement('a');
+        classic.href = 'play.html?classic=1';
+        classic.textContent = '兼容加载';
+        statusNotice.append(retry, home, classic);
 		setStatusMode('notice');
 		initializing = false;
 	}
@@ -227,6 +344,7 @@ const engine = new Engine(GODOT_CONFIG);
 		setStatusMode('progress');
 		engine.startGame({
 			'onProgress': function (current, total) {
+				if (window.frostLoadStats) return;
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
 					statusProgress.max = total;

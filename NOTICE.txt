@@ -1,4 +1,4 @@
-FROSTLINE / 极寒边界 v1.1.0 · 五章剧情 / 浮冰渡口
+FROSTLINE / 极寒边界 v1.1.1 · 五章剧情 / 浮冰渡口
 
 Windows 用户请将 FROSTLINE.exe 和 FROSTLINE.pck 保存在同一目录，双击 exe 开始。
 Windows 启动修复包中，Play-Vulkan.cmd 以 Vulkan 运行。若出现只读试玩，可在可写目录使用 Play-Portable.cmd，存档独立保存在游戏旁的 Saves 文件夹。不要将 Saves 分享给他人。
@@ -21,6 +21,7 @@ Q 或鼠标左键释放电磁脉冲，F 应急加热，Tab 显示地图和日志
 
 Built with Godot Engine 4.5.1. https://godotengine.org/license
 The full engine license and third-party notices are provided alongside the game.
+Web: Frostline UI SC is a 560-weight subset of Noto Sans SC for in-game text, licensed under SIL OFL 1.1.
 Fonts: Noto Sans SC and Chakra Petch (SIL Open Font License 1.1, see OFL files).
 Station geometry, shaders, interface, generated textures, music and effects were created for FROSTLINE.
 

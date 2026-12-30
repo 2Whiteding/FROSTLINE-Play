@@ -5,3 +5,4 @@ index.*.js -text
 *.png binary
 *.jpg binary
 *.ttf binary
+*.bin binary

@@ -149,7 +149,7 @@ const Preloader = /** @constructor */ function () { // eslint-disable-line no-un
 			start: function (controller) {
 				onloadprogress(reader, controller).then(function () {
 					controller.close();
-				});
+				}, err => controller.error(err));
 			},
 		}), { headers: response.headers });
 	}
@@ -160,7 +160,7 @@ const Preloader = /** @constructor */ function () { // eslint-disable-line no-un
 			loaded: 0,
 			done: false,
 		};
-		return fetch(file).then(function (response) {
+		return (window.frostFetch || fetch)(file).then(function (response) {
 			if (!response.ok) {
 				return Promise.reject(new Error(`Failed loading file '${file}'`));
 			}
@@ -174,7 +174,7 @@ const Preloader = /** @constructor */ function () { // eslint-disable-line no-un
 
 	function retry(func, attempts = 1) {
 		function onerror(err) {
-			if (attempts <= 1) {
+			if (window.frostLoadStats || attempts <= 1) {
 				return Promise.reject(err);
 			}
 			return new Promise(function (resolve, reject) {
