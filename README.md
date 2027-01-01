@@ -4,11 +4,11 @@
 
 **POLAR STATION 07　 ·　 第一人称科幻生存　 ·　 五章剧情与四种快速行动**
 
-[![发行版](https://img.shields.io/badge/v1.1.1-浮冰渡口-ff9854)](https://github.com/2Whiteding/FROSTLINE-Play/releases/tag/v1.1.1)
+[![发行版](https://img.shields.io/badge/v1.1.2-浮冰渡口-ff9854)](https://github.com/2Whiteding/FROSTLINE-Play/releases/tag/v1.1.2)
 ![Godot](https://img.shields.io/badge/Godot-4.5.1-498bb6)
 ![平台](https://img.shields.io/badge/Windows_x64-WebGL_2-53ded3)
 
-**[▶ 在线试玩](https://2whiteding.github.io/FROSTLINE-Play/play.html)　 ·　 [下载 Windows 版](https://github.com/2Whiteding/FROSTLINE-Play/releases/download/v1.1.1/FROSTLINE-Windows.zip)　 ·　 [下载 Web 版](https://github.com/2Whiteding/FROSTLINE-Play/releases/download/v1.1.1/FROSTLINE-Web.zip)　 ·　 [游戏官网](https://2whiteding.github.io/FROSTLINE-Play/)**
+**[▶ 在线试玩](https://2whiteding.github.io/FROSTLINE-Play/play.html)　 ·　 [下载 Windows 版](https://github.com/2Whiteding/FROSTLINE-Play/releases/download/v1.1.2/FROSTLINE-Windows.zip)　 ·　 [下载 Web 版](https://github.com/2Whiteding/FROSTLINE-Play/releases/download/v1.1.2/FROSTLINE-Web.zip)　 ·　 [游戏官网](https://2whiteding.github.io/FROSTLINE-Play/)**
 
 ![第五章实机画面，货橇沿港区轨道接近 17 号船的冷藏舱](harbor.png)
 
@@ -41,14 +41,16 @@
 
 | 平台 | 启动方式 |
 | --- | --- |
-| [在线试玩](https://2whiteding.github.io/FROSTLINE-Play/play.html) | 使用支持 WebGL 2 的桌面浏览器。首次下载约 13.4 MB，后续可复用已校验的缓存，点击画面启用声音和鼠标。 |
-| [Windows x64](https://github.com/2Whiteding/FROSTLINE-Play/releases/download/v1.1.1/FROSTLINE-Windows.zip) | 完整解压，运行 `Windows/FROSTLINE.exe`，保留同目录的 PCK 文件。程序未签名，可用 [SHA-256 清单](https://github.com/2Whiteding/FROSTLINE-Play/releases/download/v1.1.1/SHA256SUMS.txt) 校验。 |
-| [离线单页](https://github.com/2Whiteding/FROSTLINE-Play/releases/download/v1.1.1/FROSTLINE.html) | 下载后用桌面 Edge 打开，无需联网。首次启动要解码完整游戏包。 |
-| [Web 压缩包](https://github.com/2Whiteding/FROSTLINE-Play/releases/download/v1.1.1/FROSTLINE-Web.zip) | 在 Windows 解压后双击 `Web/play_web.cmd`。它只在本机提供游戏文件，关闭窗口即可停止。 |
+| [在线试玩](https://2whiteding.github.io/FROSTLINE-Play/play.html) | 使用支持 WebGL 2 的桌面浏览器。首次下载约 12.4 MB，后续可复用已校验的缓存，点击画面启用声音和鼠标。 |
+| [Windows x64](https://github.com/2Whiteding/FROSTLINE-Play/releases/download/v1.1.2/FROSTLINE-Windows.zip) | 完整解压，运行 `Windows/FROSTLINE.exe`，保留同目录的 PCK 文件。程序未签名，可用 [SHA-256 清单](https://github.com/2Whiteding/FROSTLINE-Play/releases/download/v1.1.2/SHA256SUMS.txt) 校验。 |
+| [离线单页](https://github.com/2Whiteding/FROSTLINE-Play/releases/download/v1.1.2/FROSTLINE.html) | 下载后用桌面 Edge 打开，无需联网。首次启动要解码完整游戏包。 |
+| [Web 压缩包](https://github.com/2Whiteding/FROSTLINE-Play/releases/download/v1.1.2/FROSTLINE-Web.zip) | 在 Windows 解压后双击 `Web/play_web.cmd`。它只在本机提供游戏文件，关闭窗口即可停止。 |
 
 Windows 和浏览器分别保存进度。在线版请使用同一浏览器和站点继续游戏。Windows 可在「系统设置 → 存档位置」选择可写目录，也可从 `Play-Portable.cmd` 启动并使用游戏旁的 Saves 文件夹。升级前请备份已有存档。
 
-正常模式将游戏和引擎拆为 18 个文件，首次完成后可以复用本机缓存。下载中断可重新加载。仍无法启动时，请选择[兼容加载](https://2whiteding.github.io/FROSTLINE-Play/play.html?classic=1)或下载离线单页。兼容模式下载量更大。
+进入菜单只加载 16 个基础资源块。五章各有独立资源包，选中后下载并在浏览器内缓存。网络较慢时，可以返回菜单或重试。下载完成后如出现「进入行动」，点按即可启用鼠标。
+
+在线版仅从 jsDelivr 加载部分公开 Godot 引擎块，失败时转回原站。若网络限制 CDN，请选择[仅原站加载](https://2whiteding.github.io/FROSTLINE-Play/play.html?origin=1)。仍无法启动时，请选择[兼容加载](https://2whiteding.github.io/FROSTLINE-Play/play.html?classic=1)或下载离线单页。兼容模式下载量更大。
 
 ## 操作速查
 
@@ -75,6 +77,6 @@ Windows 和浏览器分别保存进度。在线版请使用同一浏览器和站
 
 主场景负责进入关卡、暂停和结算。剧情章节各有自己的任务规则，快速行动则共用科研站地图。两者都使用同一套角色控制、界面和音效系统，剧情进度与快速行动成绩分别保存。
 
-本仓库提供展示站、浏览器运行文件和[游戏发行包](https://github.com/2Whiteding/FROSTLINE-Play/releases/tag/v1.1.1)。`index.html` 是展示首页，`play.html` 负责启动游戏，`engine/` 提供分块资源，`index.wasm` 和 `index.pck` 分别是兼容模式使用的引擎和游戏数据。GitHub 自动生成的 Source code 压缩包仅包含本仓库文件，游玩请下载上方的游戏包。
+本仓库提供展示站、浏览器运行文件和[游戏发行包](https://github.com/2Whiteding/FROSTLINE-Play/releases/tag/v1.1.2)。`index.html` 是展示首页，`play.html` 负责启动游戏，`engine/` 提供分块资源，`index.wasm` 和 `index.pck` 分别是兼容模式使用的引擎和游戏数据。GitHub 自动生成的 Source code 压缩包仅包含本仓库文件，游玩请下载上方的游戏包。
 
 [版权与照片署名](NOTICE.txt) · [Godot](GODOT-LICENSES.txt) · [Noto Sans SC](OFL-NotoSansSC.txt) · [Chakra Petch](OFL-ChakraPetch.txt)

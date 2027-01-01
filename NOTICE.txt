@@ -1,4 +1,4 @@
-FROSTLINE / 极寒边界 v1.1.1 · 五章剧情 / 浮冰渡口
+FROSTLINE / 极寒边界 v1.1.2 · 五章剧情 / 浮冰渡口
 
 Windows 用户请将 FROSTLINE.exe 和 FROSTLINE.pck 保存在同一目录，双击 exe 开始。
 Windows 启动修复包中，Play-Vulkan.cmd 以 Vulkan 运行。若出现只读试玩，可在可写目录使用 Play-Portable.cmd，存档独立保存在游戏旁的 Saves 文件夹。不要将 Saves 分享给他人。

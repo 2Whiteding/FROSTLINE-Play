@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>FROSTLINE · 极寒边界 v1.1.1</title>
+		<title>FROSTLINE · 极寒边界 v1.1.2</title>
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -94,6 +94,14 @@ body {
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <meta name='theme-color' content='#071927'>
 <style>
+#chapter-modal{padding:30px 34px;width:min(420px,72vw);font:16px system-ui;background:#091d2bf5;color:#ecf8ff;border:1px solid #476273;border-top:3px solid #67f6d9;box-shadow:0 22px 64px #0008}
+#chapter-modal::backdrop{background:#05121ec4}
+#chapter-modal small{letter-spacing:3px;color:#67f6d9}
+#chapter-modal h2{margin:16px 0}
+#chapter-modal p{font-size:15px;color:#bcd7e3}
+#chapter-modal progress{width:100%;height:6px;accent-color:#67f6d9}
+#chapter-modal button{cursor:pointer;background:#64f5da;color:#062335;border:0;font:bold 16px system-ui;padding:11px 24px;margin:8px 12px 0 0}
+#chapter-modal #chapter-cancel{background:#234355;color:#e7f8ff}
 #status::before{content:'F R O S T L I N E';font:bold clamp(24px,4vw,58px) system-ui;color:#e7f7fe}
 #status::after{content:'极 寒 边 界     /     07';margin-top:14px;color:#69f5dc;font:16px system-ui}
 #status progress{accent-color:#69f5dc;height:6px}
@@ -128,41 +136,61 @@ window.addEventListener('keydown',e=>{
 
 		<!-- fast:start -->
 <script>
-// Only the public Godot preloader calls this function. Do not intercept other requests.
+// Only the hosted Godot preloader calls this function. Full exports stay local.
 window.frostFetch = (() => {
-  const files = {"index.wasm":[["0789239a9ec0c80cbceda31a2c517de5cdb6e8f195d71ac8480d7d8a708468ef",786432],["5d2339a1df9b135e65a130f60982d2ec9be06ecbfdbfc9ebc087f93e4706ccac",786432],["abf8fd5da1dd8654552f8a8f578550455ca44215fe565dcf4fcef0460685476b",786432],["f296908abc61b073c45952bd64110623210b59bae2e7a16ea1c39135c760d825",786432],["9e1afee7a39426de5e47f372bcf8eaeecf6cd796f0ae49a182477ab2a5258b11",786432],["8af86016de42f5d06ae2f136accb9528596a98b62fd983a6cc86fc81359e50ef",786432],["c00b951b5055a09ea8115d48b018b3cb14248c5447d5d8855c28c8e8e0129fac",786432],["4ba91f5f7f3eb6c7f9cacb04d4e5b786b3146c45f22659dfc226f76b38d2a397",786432],["ab0b0dc6518414b6d25ed35b0274174829f5a0855fae3a4a1ef6305b91bad65f",786432],["3c2768d7c57139cd68d7aa10f471cb60e3ceb820767029716c2145bd3bf36948",786432],["755ba8875b72dc431c194a531b88c9cd15905dc69b6dae3fad8245721f80dfe5",786432],["6316560460cea1bb2d8c6f2c781c01ff127bba225534d59f0fae7f9311eae739",586660]],"index.pck":[["e72a84e34507ad106b1163a5e0d81e63b217761cbaf6aa5ae7c63965c86d0193",786432],["beb4588c9a68f5bd6fcfc402aac3872009f3291103c7615e59d707fe04db6096",786432],["65c9b63fbba22f65b086d51f971ff67e750cadd52d2fb090e0a550b0d5ca16aa",786432],["a48f8453a278b8b7765cba25710d102c4369345d4f26b5982a3120cdf7419fa2",786432],["251a9e77eb3d4d63b82fa2b7f8a1b3231a62f85e849ac434e1a3cbc29b9ffc95",786432],["02d1e96af42f0ed7079e2262f1ee1505f455e1ac827049ede4e3a4bcf35a54fc",96880]]};
-  const active = !new URLSearchParams(location.search).has('classic') &&
-    window.isSecureContext && window.crypto?.subtle && typeof DecompressionStream === 'function';
-  if (!active) return file => fetch(file);
-  const chunks = Object.values(files).flat();
-  const stats = window.frostLoadStats = {hits:0, bytes:0, total:chunks.reduce((n,c)=>n+c[1],0), blocks:chunks.length};
+  const files = {"index.wasm":[["0789239a9ec0c80cbceda31a2c517de5cdb6e8f195d71ac8480d7d8a708468ef",786432],["5d2339a1df9b135e65a130f60982d2ec9be06ecbfdbfc9ebc087f93e4706ccac",786432],["abf8fd5da1dd8654552f8a8f578550455ca44215fe565dcf4fcef0460685476b",786432],["f296908abc61b073c45952bd64110623210b59bae2e7a16ea1c39135c760d825",786432],["9e1afee7a39426de5e47f372bcf8eaeecf6cd796f0ae49a182477ab2a5258b11",786432],["8af86016de42f5d06ae2f136accb9528596a98b62fd983a6cc86fc81359e50ef",786432],["c00b951b5055a09ea8115d48b018b3cb14248c5447d5d8855c28c8e8e0129fac",786432],["4ba91f5f7f3eb6c7f9cacb04d4e5b786b3146c45f22659dfc226f76b38d2a397",786432],["ab0b0dc6518414b6d25ed35b0274174829f5a0855fae3a4a1ef6305b91bad65f",786432],["3c2768d7c57139cd68d7aa10f471cb60e3ceb820767029716c2145bd3bf36948",786432],["755ba8875b72dc431c194a531b88c9cd15905dc69b6dae3fad8245721f80dfe5",786432],["6316560460cea1bb2d8c6f2c781c01ff127bba225534d59f0fae7f9311eae739",586660]],"index.pck":[["9fcb4ccc3f60415244b802a8b3952bc10f8edc0773f78189f7fb51689d066df0",786432],["1a6909645b9a8591e292086a0f4608b97527eb712f84934e3fcec713a88b5544",786432],["08d071452caaa2a02b8d22769cdaf9300f93e777699007ec7d279d778629166a",786432],["1b7cc1c2a8bd872f856cd621cee65aa37a509efa801164ae0bc6cd400e738458",678632]]};
+  const chapters = {"1":[["480fdc380240cd7f7c756c244a76d6018fa8a63e1299b428aaee521c9f8868b7",20032]],"2":[["f523beb2b199e6dcfa183fc75434c2b72d2cfc39ea23dc52021f700fc6ae71af",6888]],"3":[["cc1653e7369a30d1bc85e2e37b06c450e5a85dcc3ba5ceb021617b3c55eeb548",7624]],"4":[["80466d47d3ee9353aea234b2ca9add10524c782b66519dd5a573f847c0cdea96",786432],["70bde983d0c076eb6a1b5e3ee48d11021e3b5ef7d5974c5d9beba327c754127d",30340]],"5":[["2418b96cf148edd483cde9ec1298f70161c207c14e6185a4e818078491407699",143604]]};
+  const query = new URLSearchParams(location.search);
+  if (query.has('classic') || !window.isSecureContext || !window.crypto?.subtle ||
+      typeof DecompressionStream !== 'function') {
+    window.frostFullSize = 4032268;
+    return file => fetch(file);
+  }
+  // Only public engine bytes are mirrored. Never send a session, referrer or game data.
+  const mirror = "https://cdn.jsdelivr.net/gh/2Whiteding/FROSTLINE-Play@b817120483a736877d0d8884592812c2ef0686fa/";
+  const publicSite = location.origin === 'https://2whiteding.github.io';
+  let cdn = !!mirror && !query.has('origin') && (publicSite ||
+    (location.hostname === '127.0.0.1' && query.has('cdn')));
+  const parts = Object.values(files).flat();
+  function counters(items) {
+    return {hits:0, bytes:0, total:items.reduce((n,c)=>n+c[1],0), blocks:items.length,
+      cdnHits:0, cdnFallbacks:0, received:0, pending:new Map()};
+  }
+  const stats = window.frostLoadStats = counters(parts);
   const cache = (async () => {
     try { return await caches.open('frostline-play-blocks-v1'); }
-    catch { return null; } // Private browsing or disabled storage.
+    catch { return null; }
   })();
   const output = document.getElementById('loading-info');
   const bar = document.getElementById('status-progress');
-  let verified = 0;
-  const pending = new Map();
-  function progress() {
-    const current = verified + Array.from(pending.values()).reduce((a,b)=>a+b,0);
-    bar.max = stats.total;
+  function progress(meter) {
+    const current = meter.received + Array.from(meter.pending.values()).reduce((a,b)=>a+b,0);
+    const text = (current/1e6).toFixed(2)+' / '+(meter.total/1e6).toFixed(2)+' MB';
+    if (meter !== stats) {
+      if (meter === selected && api.state === 'loading') {
+        dialog.querySelector('progress').value = current / meter.total;
+        message.textContent = '正在加载章节资源　' + text;
+      }
+      return;
+    }
+    bar.max = meter.total;
     bar.value = current;
-    output.textContent = verified === stats.total ? '正在启动科研站…' :
-      '正在载入 · ' + (current/1e6).toFixed(1) + ' / ' + (stats.total/1e6).toFixed(1) +
-      ' MB　' + Math.min(99, Math.floor(100*current/stats.total)) + '%';
+    output.textContent = meter.received === meter.total ? '正在启动科研站…' :
+      '正在载入 · ' + text + '　' + Math.min(99, Math.floor(100*current/meter.total)) + '%';
   }
   async function valid(buf, hash, size) {
     if (buf.byteLength !== size) return false;
     const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', buf));
     return Array.from(digest, b=>b.toString(16).padStart(2,'0')).join('') === hash;
   }
-  async function download(url, size, hash, retry) {
+  async function download(url, size, hash, retry, remote, meter) {
     const abort = new AbortController();
-    const limit = () => setTimeout(()=>abort.abort(), 90000);
-    let timer = limit();
+    const cancel = ()=>abort.abort();
+    meter.signal?.addEventListener('abort',cancel,{once:true});
+    let timer = setTimeout(cancel,remote?12000:90000);
     try {
-      const res = await fetch(url, {cache: retry ? 'reload' : 'default', signal:abort.signal});
+      const res = await fetch(remote?mirror+url:url, {cache:retry?'reload':'default',
+        credentials:'omit', referrerPolicy:'no-referrer', redirect:'error', signal:abort.signal});
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const reader = res.body.getReader();
       const buf = new Uint8Array(size);
@@ -171,20 +199,21 @@ window.frostFetch = (() => {
         const {done, value} = await reader.read();
         if (done) break;
         clearTimeout(timer);
-        timer = limit();
+        timer = setTimeout(cancel,remote?20000:90000);
         buf.set(value, offset);
         offset += value.length;
-        pending.set(url, offset);
-        progress();
+        meter.pending.set(url,offset);
+        progress(meter);
       }
       if (offset !== size || !await valid(buf,hash,size)) throw new Error('Invalid game data');
       return buf;
     } finally {
       clearTimeout(timer);
-      pending.delete(url);
+      meter.pending.delete(url);
+      meter.signal?.removeEventListener('abort',cancel);
     }
   }
-  async function block([hash,size]) {
+  async function readBlock([hash,size],meter,remote) {
     const url = 'engine/' + hash + '.bin';
     const store = await cache;
     if (store) {
@@ -192,36 +221,42 @@ window.frostFetch = (() => {
         const saved = await store.match(url);
         if (saved) {
           const buf = new Uint8Array(await saved.arrayBuffer());
-          if (await valid(buf,hash,size)) { stats.hits++; return buf; }
+          if (await valid(buf,hash,size)) { meter.hits++; return buf; }
         }
-      } catch { /* Treat an unreadable entry as a cache miss. */ }
+      } catch { /* Browser storage denied or corrupt. */ }
     }
+    remote = remote && cdn;
     for (let attempt=0; attempt<3; attempt++) {
+      if (meter.signal?.aborted) throw new Error('Cancelled');
       try {
-        const buf = await download(url,size,hash,attempt);
-        stats.bytes += size;
+        const buf = await download(url,size,hash,attempt,remote,meter);
+        if (remote) meter.cdnHits++;
+        meter.bytes += size;
         if (store) store.put(url, new Response(buf)).catch(()=>{});
         return buf;
       } catch {
+        if (remote) {
+          meter.cdnFallbacks++;
+          cdn = remote = false;
+          continue;
+        }
         if (attempt === 2) throw new Error('网络中断或文件校验失败，请重试。已缓存的部分可以继续使用。');
         await new Promise(r=>setTimeout(r,500*(attempt+1)));
       }
     }
   }
-  // Three workers per stream at most. Reassemble in byte order even on a slow first block.
-  return async file => {
-    if (!Object.hasOwn(files,file)) return fetch(file);
-    const parts = files[file];
-    const compressed = new ReadableStream({
+  // Different workers take different blocks. The faster endpoint takes more work.
+  function stream(items, meter, engineFile) {
+    return new ReadableStream({
       async start(controller) {
         const ready = new Map();
         let cursor=0, emit=0;
-        async function worker() {
-          while (cursor < parts.length) {
+        async function worker(remote) {
+          while (cursor < items.length) {
             const index = cursor++;
-            const buf = await block(parts[index]);
-            verified += buf.length;
-            progress();
+            const buf = await readBlock(items[index],meter,remote);
+            meter.received += buf.length;
+            progress(meter);
             ready.set(index,buf);
             while (ready.has(emit)) {
               controller.enqueue(ready.get(emit));
@@ -229,21 +264,85 @@ window.frostFetch = (() => {
             }
           }
         }
-        await Promise.all([worker(),worker(),worker()]);
+        const lanes = engineFile && cdn ? [false,true,false,true] : [false,false,false];
+        await Promise.all(lanes.map(worker));
         controller.close();
       }
     });
-    const stream = file.endsWith('.wasm') ?
-      compressed.pipeThrough(new DecompressionStream('gzip')) : compressed;
-    return new Response(stream);
+  }
+
+  const dialog = document.createElement('dialog');
+  dialog.id = 'chapter-modal';
+  dialog.innerHTML = '<small>FROSTLINE　 /　 STATION 07</small><h2></h2><progress max="1" value="0"></progress>'+
+    '<p aria-live="polite"></p><button id="chapter-enter" hidden>进入行动</button>'+
+    '<button id="chapter-retry" hidden>重试</button><button id="chapter-cancel">返回</button>';
+  document.body.append(dialog);
+  const message=dialog.querySelector('p');
+  const enter=dialog.querySelector('#chapter-enter');
+  const retry=dialog.querySelector('#chapter-retry');
+  let selected=null;
+  const close = state => {
+    api.state=state;
+    selected?.abort.abort();
+    selected=null;
+    dialog.close();
+    document.getElementById('canvas').focus();
+  };
+  const fail = () => {
+    api.state='error';
+    message.textContent='载入失败，已保留当前进度。请检查连接后重试。';
+    retry.hidden=false;
+    retry.focus();
+  };
+  const api = window.frostChapters = {
+    state:'idle', history:[],
+    async begin(id) {
+      const items=chapters[id];
+      const meter=selected=counters(items);
+      meter.abort=new AbortController();
+      meter.signal=meter.abort.signal;
+      api.state='loading';
+      enter.hidden=retry.hidden=true;
+      dialog.querySelector('h2').textContent='0'+id+'　'+['余电','冰下回声','白障引航','南坡余响','浮冰渡口'][id-1];
+      retry.onclick=()=>api.begin(id);
+      progress(meter);
+      if(!dialog.open)dialog.showModal();
+      try {
+        const data=await new Response(stream(items,meter,false)).arrayBuffer();
+        if (selected!==meter) return;
+        engine.copyToFS('/frost-'+id+'.pck',new Uint8Array(data));
+        api.history.push({id,bytes:meter.bytes,hits:meter.hits,blocks:meter.blocks});
+        api.state='mount';
+      } catch {
+        if(selected===meter)fail();
+      }
+    },
+    finish(ok) {
+      if(!ok) {fail();return;}
+      if(navigator.userActivation?.isActive && document.hasFocus()) { close('enter'); return; }
+      api.state='ready';
+      message.textContent='资源就绪，点击进入并启用鼠标。';
+      enter.hidden=false;
+      enter.focus();
+    }
+  };
+  enter.onclick=()=>close('enter');
+  dialog.querySelector('#chapter-cancel').onclick=()=>close('cancel');
+  dialog.oncancel=e=>{e.preventDefault();close('cancel')};
+  return async file => {
+    if (!Object.hasOwn(files,file)) return fetch(file);
+    const wasm=file.endsWith('.wasm');
+    const bytes=stream(files[file],stats,wasm);
+    return new Response(wasm?bytes.pipeThrough(new DecompressionStream('gzip')):bytes);
   };
 })();
 </script>
 <!-- fast:end -->
-		<script src="index.js?v=1.1.1"></script>
+		<script src="index.js?v=1.1.2"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.wasm":38034280,"index.pck":4029040},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.wasm":38034280,"index.pck":3037928},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
+if (window.frostFullSize) GODOT_CONFIG.fileSizes["index.pck"]=window.frostFullSize;
 const engine = new Engine(GODOT_CONFIG);
 
 (function () {
